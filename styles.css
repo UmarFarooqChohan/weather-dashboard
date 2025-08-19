@@ -1,0 +1,128 @@
+:root {
+  --bg: #0b0f14;
+  --bg2: #0b1220;
+  --card: #111821;
+  --muted: #6b7280;
+  --text: #e5e7eb;
+  --accent: #60a5fa;
+  --danger: #ef4444;
+  --ring: rgba(96, 165, 250, 0.35);
+}
+
+/* Light theme */
+html[data-theme="light"] {
+  --bg: #f7fafc;
+  --bg2: #eef2f7;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --text: #0b1220;
+  --accent: #2563eb;
+  --ring: rgba(37, 99, 235, 0.25);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg), var(--bg2) 40%, var(--bg));
+  transition: background 300ms ease, color 150ms ease;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+header { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+h1 { font-size: clamp(20px, 3vw, 28px); margin: 0; letter-spacing: .3px; }
+.subtitle { color: var(--muted); font-size: 14px; }
+
+/* Responsive grid 1–4 columns */
+.grid {
+  display: grid; gap: 16px; margin-top: 20px;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+@media (min-width: 520px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 820px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Inputs & Buttons */
+.bar { display: flex; gap: 10px; align-items: center; width: 100%; flex-wrap: wrap; }
+.controls { display: flex; gap: 10px; align-items: center; flex: 1; min-width: 260px; }
+
+.input {
+  flex: 1; min-width: 220px;
+  border: 1px solid #1f2937; background: #0f1620; color: var(--text);
+  padding: 12px 14px; border-radius: 14px; outline: none;
+  transition: border .15s, box-shadow .15s;
+}
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+html[data-theme="light"] .input { background: #fff; border: 1px solid #ccc; }
+
+/* Buttons */
+.btn {
+  cursor: pointer; border: none; border-radius: 12px; padding: 10px 16px;
+  background: var(--card); color: var(--text); transition: 150ms background, 150ms transform;
+}
+.btn:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-ghost { background: transparent; color: var(--muted); }
+.badge { background: var(--card); padding: 6px 10px; border-radius: 12px; font-size: 12px; }
+
+/* Cards */
+.card {
+  background: var(--card); border-radius: 16px; padding: 18px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+  animation: fadeIn 0.5s ease forwards;
+}
+.card-header { display: flex; align-items: center; justify-content: space-between; }
+.card-title { font-weight: bold; font-size: 16px; }
+.card-temp { font-size: 24px; margin-top: 8px; }
+.card .favorite { cursor: pointer; font-size: 20px; }
+
+/* Forecast chart */
+.chart { height: 100px; margin-top: 12px; }
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(90deg, #1f2937 25%, #374151 37%, #1f2937 63%);
+  background-size: 400% 100%; animation: shimmer 1.4s ease infinite;
+  border-radius: 8px; min-height: 120px;
+}
+
+/* Animations */
+@keyframes fadeIn { from {opacity:0; transform: translateY(10px);} to {opacity:1; transform: translateY(0);} }
+@keyframes shimmer { 0%{background-position:-400px 0;} 100%{background-position:400px 0;} }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 20px; right: 20px; background: var(--card); color: var(--text);
+  padding: 10px 14px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,.3);
+  opacity: 0; transform: translateY(20px); transition: 0.3s;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Weather-based backgrounds */
+body.sunny { background: linear-gradient(180deg, #facc15, #fef3c7); }
+body.rainy { background: linear-gradient(180deg, #3b82f6, #93c5fd); }
+body.cloudy { background: linear-gradient(180deg, #9ca3af, #d1d5db); }
+body.snowy { background: linear-gradient(180deg, #e0f2fe, #f9fafb); }
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.forecast-day {
+  background: var(--card-bg);
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow);
+}
+
+.forecast-date {
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}

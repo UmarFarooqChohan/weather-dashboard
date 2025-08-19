@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Weather Dashboard</h1>
+        <div class="subtitle">Real-time weather • 3-day forecast • minimal UI</div>
+      </div>
+      <div class="top-row">
+        <button id="themeToggle" class="btn" title="Toggle theme">🌓 Theme</button>
+        <button id="unitToggle" class="btn" title="Toggle units">°C / °F</button>
+        <button id="locBtn" class="btn" title="Use my current location">📍 Use my location</button>
+        <span class="badge">OpenWeatherMap</span>
+      </div>
+    </header>
+
+    <div class="bar" style="margin-top:16px">
+      <div class="controls">
+        <input id="cityInput" class="input" placeholder="Add a city (e.g., Karachi, London, Tokyo)" />
+        <button id="addBtn" class="btn btn-primary">＋ Add</button>
+      </div>
+      <button id="clearBtn" class="btn btn-ghost" title="Clear all">🧹 Clear</button>
+    </div>
+
+    <div id="grid" class="grid" aria-live="polite"></div>
+    <footer class="foot small">Tip: ⭐ a card to pin it. Works offline after first load.</footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(()=>{});
+      });
+    }
+  </script>
+</body>
+</html>
